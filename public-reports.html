@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Public Reports - BribeBuster</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-shield-alt"></i>
+                <span>ঘুষপোকা</span>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="submit-report.html" class="nav-link">Submit Report</a>
+                <a href="track-report.html" class="nav-link">Track Report</a>
+                <a href="public-reports.html" class="nav-link active">Public Reports</a>
+                <a href="statistics.html" class="nav-link">Statistics</a>
+            </div>
+            <button class="nav-toggle" id="navToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Public Reports Section -->
+    <section style="padding: 5rem 0; background: var(--bg-secondary);">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <h1>Reports Dashboard</h1>
+                <p>View and manage all corruption reports. Data includes both your personal reports and anonymized sample data for demonstration.</p>
+                <div style="display: inline-flex; align-items: center; gap: 0.5rem; background: var(--primary-color); color: white; padding: 0.5rem 1rem; border-radius: 0.5rem; margin-top: 1rem;">
+                    <i class="fas fa-info-circle"></i>
+                    <span>Sample data included for demonstration purposes</span>
+                </div>
+            </div>
+
+            <!-- Reports Display -->
+            <div id="reportsContainer" style="max-width: 1200px; margin: 0 auto;">
+                <!-- Filter section and reports will be populated by JavaScript -->
+            </div>
+
+            <!-- Empty State -->
+            <div id="emptyState" style="display: none; text-align: center; max-width: 600px; margin: 0 auto;">
+                <div style="background: white; padding: 3rem; border-radius: 1rem; box-shadow: var(--shadow-lg);">
+                    <div style="color: var(--text-muted); font-size: 4rem; margin-bottom: 1rem;">
+                        <i class="fas fa-inbox"></i>
+                    </div>
+                    <h2>No Reports Found</h2>
+                    <p>No reports match your current filters. Try adjusting your search criteria or submit your first report.</p>
+                    <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 2rem; flex-wrap: wrap;">
+                        <a href="submit-report.html" class="btn btn-primary">
+                            <i class="fas fa-plus"></i>
+                            Submit New Report
+                        </a>
+                        <button onclick="window.publicReportsStandalone?.clearFilters()" class="btn btn-secondary">
+                            <i class="fas fa-times"></i>
+                            Clear Filters
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ঘুষপোকা</h3>
+                    <p>Standalone anonymous reporting platform with complete privacy protection.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Data Notice</h4>
+                    <p>“Your Eyes, Our Reports”</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 ঘুষপোকা. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/public-reports-standalone.js"></script>
+</body>
+</html>

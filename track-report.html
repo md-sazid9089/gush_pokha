@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Report - BribeBuster</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-shield-alt"></i>
+                <span>ঘুষপোকা</span>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="submit-report.html" class="nav-link">Submit Report</a>
+                <a href="track-report.html" class="nav-link active">Track Report</a>
+                <a href="public-reports.html" class="nav-link">Public Reports</a>
+                <a href="statistics.html" class="nav-link">Statistics</a>
+            </div>
+            <button class="nav-toggle" id="navToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Track Report Section -->
+    <section style="padding: 5rem 0; background: var(--bg-secondary);">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <h1>Track Your Report</h1>
+                <p>Enter your report ID to check the status and details of your submission.</p>
+            </div>
+
+            <div style="max-width: 600px; margin: 0 auto;">
+                <form id="trackForm" style="background: white; padding: 2rem; border-radius: 1rem; box-shadow: var(--shadow-lg); margin-bottom: 2rem;">
+                    <div class="form-group">
+                        <label for="reportId">Report ID</label>
+                        <div style="display: flex; gap: 1rem;">
+                            <input type="text" id="reportId" name="reportId" placeholder="Enter your report ID (e.g., BR-2025-001234)" required style="flex: 1;">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-search"></i>
+                                Track
+                            </button>
+                        </div>
+                        <small>Enter the unique ID provided when you submitted your report</small>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Report Status Display -->
+            <div id="reportStatus" style="display: none; max-width: 800px; margin: 0 auto;">
+                <div style="background: white; padding: 2rem; border-radius: 1rem; box-shadow: var(--shadow-lg);">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;">
+                        <h2>Report Details</h2>
+                        <div style="font-family: monospace; font-size: 1.1rem; color: var(--primary-color); font-weight: bold;">
+                            ID: <span id="displayReportId"></span>
+                        </div>
+                    </div>
+
+                    <div style="background: var(--bg-secondary); padding: 1.5rem; border-radius: 0.5rem; margin-bottom: 2rem;">
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                            <div>
+                                <label style="font-weight: bold; color: var(--text-secondary);">Title:</label>
+                                <div id="reportTitle"></div>
+                            </div>
+                            <div>
+                                <label style="font-weight: bold; color: var(--text-secondary);">Category:</label>
+                                <div id="reportCategory"></div>
+                            </div>
+                            <div>
+                                <label style="font-weight: bold; color: var(--text-secondary);">Location:</label>
+                                <div id="reportLocation"></div>
+                            </div>
+                            <div>
+                                <label style="font-weight: bold; color: var(--text-secondary);">Date Submitted:</label>
+                                <div id="reportDate"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: 2rem;">
+                        <h3>Description</h3>
+                        <div id="reportDescription" style="background: var(--bg-secondary); padding: 1rem; border-radius: 0.5rem; margin-top: 0.5rem;"></div>
+                    </div>
+
+                    <div style="margin-bottom: 2rem;">
+                        <h3>Status</h3>
+                        <div style="background: var(--success-color); color: white; padding: 1rem; border-radius: 0.5rem; text-align: center;">
+                            <i class="fas fa-check-circle"></i>
+                            Report Stored Locally
+                        </div>
+                        <small style="color: var(--text-secondary); margin-top: 0.5rem; display: block;">
+                            Your report is safely stored in your browser's local storage.
+                        </small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- No Report Found -->
+            <div id="noReportFound" style="display: none; max-width: 600px; margin: 0 auto;">
+                <div style="background: white; padding: 2rem; border-radius: 1rem; box-shadow: var(--shadow-lg); text-align: center;">
+                    <div style="color: var(--warning-color); font-size: 4rem; margin-bottom: 1rem;">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <h2>Report Not Found</h2>
+                    <p>The report ID you entered could not be found in your local storage.</p>
+                    <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 2rem; flex-wrap: wrap;">
+                        <button class="btn btn-primary" onclick="clearSearch()">
+                            <i class="fas fa-search"></i>
+                            Try Again
+                        </button>
+                        <a href="submit-report.html" class="btn btn-secondary">
+                            <i class="fas fa-plus"></i>
+                            Submit New Report
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ঘুষপোকা</h3>
+                    <p>Standalone anonymous reporting platform with local data storage.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Local Storage</h4>
+                    <p>All reports are stored locally in your browser for complete privacy.</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 BribeBuster. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/track-report-standalone.js"></script>
+</body>
+</html>

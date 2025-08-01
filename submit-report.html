@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit Report - BribeBuster</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-shield-alt"></i>
+                <span>ঘুষপোকা</span>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="submit-report.html" class="nav-link active">Submit Report</a>
+                <a href="track-report.html" class="nav-link">Track Report</a>
+                <a href="public-reports.html" class="nav-link">Public Reports</a>
+                <a href="statistics.html" class="nav-link">Statistics</a>
+            </div>
+            <button class="nav-toggle" id="navToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Submit Report Section -->
+    <section style="padding: 5rem 0; background: var(--bg-secondary);">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <h1>Submit Anonymous Report</h1>
+                <p>Report corruption incidents safely and anonymously. Your data is stored locally on your device.</p>
+                <div style="display: inline-flex; align-items: center; gap: 0.5rem; background: var(--success-color); color: white; padding: 0.5rem 1rem; border-radius: 0.5rem; margin-top: 1rem;">
+                    <i class="fas fa-lock"></i>
+                    <span>100% Local Storage - No Server Required</span>
+                </div>
+            </div>
+
+            <div style="max-width: 800px; margin: 0 auto; background: white; padding: 2rem; border-radius: 1rem; box-shadow: var(--shadow-lg);">
+                <form id="reportForm">
+                    <!-- Report Details -->
+                    <div style="margin-bottom: 2rem;">
+                        <h2>Report Details</h2>
+                        <div class="form-group">
+                            <label for="reportTitle">Report Title *</label>
+                            <input type="text" id="reportTitle" name="title" required>
+                            <small>Brief description of the incident</small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="reportDescription">Detailed Description *</label>
+                            <textarea id="reportDescription" name="description" rows="6" required></textarea>
+                            <small>Provide as much detail as possible about the corruption incident</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="reportCategory">Category *</label>
+                            <select id="reportCategory" name="category" required>
+                                <option value="">Select category</option>
+                                <option value="bribery">Bribery</option>
+                                <option value="embezzlement">Embezzlement</option>
+                                <option value="fraud">Fraud</option>
+                                <option value="nepotism">Nepotism</option>
+                                <option value="abuse-of-power">Abuse of Power</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Location Information -->
+                    <div style="margin-bottom: 2rem;">
+                        <h2>Location Information</h2>
+                        <div class="form-group">
+                            <label for="location">Location *</label>
+                            <input type="text" id="location" name="location" required>
+                            <small>City, State, or general area where the incident occurred</small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="organization">Organization/Department</label>
+                            <input type="text" id="organization" name="organization">
+                            <small>Name of the organization or department involved (optional)</small>
+                        </div>
+                    </div>
+
+                    <!-- Date and Time -->
+                    <div style="margin-bottom: 2rem;">
+                        <h2>When Did This Happen?</h2>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                            <div class="form-group">
+                                <label for="incidentDate">Date of Incident</label>
+                                <input type="date" id="incidentDate" name="date">
+                            </div>
+                            <div class="form-group">
+                                <label for="incidentTime">Time of Incident</label>
+                                <input type="time" id="incidentTime" name="time">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Additional Information -->
+                    <div style="margin-bottom: 2rem;">
+                        <h2>Additional Information</h2>
+                        <div class="form-group">
+                            <label for="witnesses">Witnesses or Additional Parties</label>
+                            <textarea id="witnesses" name="witnesses" rows="3"></textarea>
+                            <small>Any other parties involved or witnesses (optional)</small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="previousReports">Previous Reports</label>
+                            <textarea id="previousReports" name="previousReports" rows="3"></textarea>
+                            <small>Has this been reported before? If so, where and when? (optional)</small>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div style="text-align: center; margin-top: 2rem;">
+                        <button type="submit" class="btn btn-primary" id="submitBtn">
+                            <i class="fas fa-paper-plane"></i>
+                            Submit Anonymous Report
+                        </button>
+                        <button type="reset" class="btn btn-secondary" style="margin-left: 1rem;">
+                            <i class="fas fa-undo"></i>
+                            Clear Form
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Modal -->
+    <div id="successModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; align-items: center; justify-content: center;">
+        <div style="background: white; padding: 2rem; border-radius: 1rem; max-width: 500px; text-align: center; margin: 1rem;">
+            <div style="color: var(--success-color); font-size: 4rem; margin-bottom: 1rem;">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2>Report Submitted Successfully!</h2>
+            <p>Your report has been saved locally on your device.</p>
+            <div style="background: var(--bg-secondary); padding: 1rem; border-radius: 0.5rem; margin: 1rem 0;">
+                <h3>Your Report ID:</h3>
+                <div id="generatedReportId" style="font-family: monospace; font-size: 1.2rem; font-weight: bold; color: var(--primary-color);"></div>
+                <small>Save this ID to track your report</small>
+            </div>
+            <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 1rem;">
+                <button class="btn btn-primary" onclick="copyReportId()">
+                    <i class="fas fa-copy"></i>
+                    Copy Report ID
+                </button>
+                <button class="btn btn-secondary" onclick="closeSuccessModal()">
+                    <i class="fas fa-times"></i>
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ঘুষপোকা</h3>
+                    <p>Standalone anonymous reporting platform. All data stored locally on your device.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Local Storage</h4>
+                    <p>Your reports are saved in your browser's local storage. Use the export features to create backups.</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 ঘুষপোকা. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/submit-report-standalone.js"></script>
+</body>
+</html>

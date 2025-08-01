@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Statistics Dashboard - BribeBuster</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-shield-alt"></i>
+                <span>ঘুষপোকা</span>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="submit-report.html" class="nav-link">Submit Report</a>
+                <a href="track-report.html" class="nav-link">Track Report</a>
+                <a href="public-reports.html" class="nav-link">Public Reports</a>
+                <a href="statistics.html" class="nav-link active">Statistics</a>
+            </div>
+            <button class="nav-toggle" id="navToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Statistics Dashboard -->
+    <section style="padding: 5rem 0; background: var(--bg-secondary);">
+        <div class="container">
+            <!-- Header -->
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <h1>Analytics Dashboard</h1>
+                <p>Comprehensive analysis of corruption reporting data with interactive charts and visualizations.</p>
+                <div style="display: flex; justify-content: center; gap: 1rem; margin-top: 2rem; flex-wrap: wrap;">
+                    <select id="timeRangeFilter" style="padding: 0.5rem 1rem; border: 1px solid var(--border-color); border-radius: 0.5rem; background: white;">
+                        <option value="all">All Time</option>
+                        <option value="year">Last Year</option>
+                        <option value="quarter">Last Quarter</option>
+                        <option value="month">Last Month</option>
+                    </select>
+                    <button id="refreshData" class="btn btn-secondary">
+                        <i class="fas fa-sync-alt"></i>
+                        Refresh Data
+                    </button>
+                    <button id="exportCharts" class="btn btn-primary">
+                        <i class="fas fa-download"></i>
+                        Export Charts
+                    </button>
+                </div>
+            </div>
+
+            <!-- Key Metrics Cards -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-bottom: 3rem;">
+                <div class="metric-card">
+                    <div style="color: var(--primary-color); font-size: 3rem; margin-bottom: 1rem;">
+                        <i class="fas fa-flag"></i>
+                    </div>
+                    <div style="font-size: 2.5rem; font-weight: bold; color: var(--primary-color); margin-bottom: 0.5rem;" id="totalReports">0</div>
+                    <div style="color: var(--text-secondary); font-weight: 500;">Total Reports</div>
+                    <div style="margin-top: 0.5rem; font-size: 0.875rem;" id="totalReportsChange">
+                        <i class="fas fa-arrow-up"></i> +12% from last period
+                    </div>
+                </div>
+                
+                <div class="metric-card">
+                    <div style="color: var(--success-color); font-size: 3rem; margin-bottom: 1rem;">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div style="font-size: 2.5rem; font-weight: bold; color: var(--success-color); margin-bottom: 0.5rem;" id="resolvedReports">0</div>
+                    <div style="color: var(--text-secondary); font-weight: 500;">Resolved Cases</div>
+                    <div style="margin-top: 0.5rem; font-size: 0.875rem;" id="resolvedReportsChange">
+                        <i class="fas fa-arrow-up"></i> +8% from last period
+                    </div>
+                </div>
+                
+                <div class="metric-card">
+                    <div style="color: var(--warning-color); font-size: 3rem; margin-bottom: 1rem;">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <div style="font-size: 2.5rem; font-weight: bold; color: var(--warning-color); margin-bottom: 0.5rem;" id="activeInvestigations">0</div>
+                    <div style="color: var(--text-secondary); font-weight: 500;">Active Investigations</div>
+                    <div style="margin-top: 0.5rem; font-size: 0.875rem;" id="activeInvestigationsChange">
+                        <i class="fas fa-minus"></i> No change
+                    </div>
+                </div>
+                
+                <div class="metric-card">
+                    <div style="color: var(--error-color); font-size: 3rem; margin-bottom: 1rem;">
+                        <i class="fas fa-percentage"></i>
+                    </div>
+                    <div style="font-size: 2.5rem; font-weight: bold; color: var(--error-color); margin-bottom: 0.5rem;" id="successRate">0%</div>
+                    <div style="color: var(--text-secondary); font-weight: 500;">Success Rate</div>
+                    <div style="margin-top: 0.5rem; font-size: 0.875rem;" id="successRateChange">
+                        <i class="fas fa-arrow-up"></i> +3% from last period
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Grid -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 2rem; margin-bottom: 3rem;">
+                <!-- Category Distribution Chart -->
+                <div class="chart-container">
+                    <div style="background: white; padding: 2rem; border-radius: 1rem; box-shadow: var(--shadow-lg); height: 400px;">
+                        <h3 style="margin-bottom: 1rem;">Reports by Category</h3>
+                        <div style="position: relative; height: 300px;">
+                            <canvas id="categoryChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Timeline Trend Chart -->
+                <div class="chart-container">
+                    <div style="background: white; padding: 2rem; border-radius: 1rem; box-shadow: var(--shadow-lg); height: 400px;">
+                        <h3 style="margin-bottom: 1rem;">Submission Trends</h3>
+                        <div style="position: relative; height: 300px;">
+                            <canvas id="timelineChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Status Distribution Chart -->
+                <div class="chart-container">
+                    <div style="background: white; padding: 2rem; border-radius: 1rem; box-shadow: var(--shadow-lg); height: 400px;">
+                        <h3 style="margin-bottom: 1rem;">Report Status</h3>
+                        <div style="position: relative; height: 300px;">
+                            <canvas id="statusChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Location Distribution Chart -->
+                <div class="chart-container">
+                    <div style="background: white; padding: 2rem; border-radius: 1rem; box-shadow: var(--shadow-lg); height: 400px;">
+                        <h3 style="margin-bottom: 1rem;">Reports by Location</h3>
+                        <div style="position: relative; height: 300px;">
+                            <canvas id="locationChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Advanced Analytics -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 3rem;">
+                <!-- Monthly Comparison -->
+                <div style="background: white; padding: 2rem; border-radius: 1rem; box-shadow: var(--shadow-lg);">
+                    <h3 style="margin-bottom: 1rem;">Monthly Comparison</h3>
+                    <div style="position: relative; height: 300px;">
+                        <canvas id="monthlyComparisonChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Resolution Time Analysis -->
+                <div style="background: white; padding: 2rem; border-radius: 1rem; box-shadow: var(--shadow-lg);">
+                    <h3 style="margin-bottom: 1rem;">Resolution Time Analysis</h3>
+                    <div style="position: relative; height: 300px;">
+                        <canvas id="resolutionTimeChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Heatmap and Advanced Visualizations -->
+            <div style="background: white; padding: 2rem; border-radius: 1rem; box-shadow: var(--shadow-lg); margin-bottom: 3rem;">
+                <h3 style="margin-bottom: 2rem;">Activity Heatmap</h3>
+                <div id="heatmapContainer" style="height: 200px; background: var(--bg-secondary); border-radius: 0.5rem; display: flex; align-items: center; justify-content: center; color: var(--text-secondary);">
+                    <div style="text-align: center;">
+                        <i class="fas fa-chart-area" style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.5;"></i>
+                        <p>Activity heatmap visualization</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Data Management -->
+            <div style="background: white; padding: 2rem; border-radius: 1rem; box-shadow: var(--shadow-lg);">
+                <h2 style="margin-bottom: 2rem;">Data Management & Export</h2>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem;">
+                    <button id="clearDataBtn" class="btn" style="background: var(--error-color); color: white;">
+                        <i class="fas fa-trash"></i>
+                        Clear Personal Data
+                    </button>
+                    <button id="refreshStatsBtn" class="btn btn-secondary">
+                        <i class="fas fa-sync-alt"></i>
+                        Refresh Statistics
+                    </button>
+                    <button id="exportDataBtn" class="btn btn-primary">
+                        <i class="fas fa-download"></i>
+                        Export All Data
+                    </button>
+                    <button id="exportPDFBtn" class="btn btn-secondary">
+                        <i class="fas fa-file-pdf"></i>
+                        Export as PDF
+                    </button>
+                </div>
+                
+                <!-- Statistics Summary -->
+                <div style="background: var(--bg-secondary); padding: 1.5rem; border-radius: 0.5rem;">
+                    <h4 style="margin-bottom: 1rem;">Data Summary</h4>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; font-size: 0.875rem;">
+                        <div>
+                            <strong>Personal Reports:</strong>
+                            <div id="personalReportsCount">0</div>
+                        </div>
+                        <div>
+                            <strong>Sample Data:</strong>
+                            <div id="sampleDataCount">25</div>
+                        </div>
+                        <div>
+                            <strong>Storage Used:</strong>
+                            <div id="storageUsed">0 KB</div>
+                        </div>
+                        <div>
+                            <strong>Last Updated:</strong>
+                            <div id="lastUpdated">-</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ঘুষপোকা</h3>
+                    <p>“চা আর ফাইল-দুর্নীতির স্টাইল!”</p>
+                </div>
+                <div class="footer-section">
+                    <h4>টাকাতন্ত্র</h4>
+                    <p>“টেবিল তলার দেশ, কাগজের বিচার”</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 ঘুষপোকা. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/statistics-charts.js"></script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BribeBuster - Anonymous Anti-Corruption Reporting</title>
+    <meta name="description" content="Report corruption incidents safely and anonymously. Your voice matters in building a transparent society.">
+    
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-shield-alt"></i>
+                <span>ঘুষপোকা</span>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <a href="index.html" class="nav-link active">Home</a>
+                <a href="submit-report.html" class="nav-link">Submit Report</a>
+                <a href="track-report.html" class="nav-link">Track Report</a>
+                <a href="public-reports.html" class="nav-link">Public Reports</a>
+                <a href="statistics.html" class="nav-link">Statistics</a>
+            </div>
+            <button class="nav-toggle" id="navToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>“Catch the bribe bugs, save the nation”</h1>
+                <p>Report corruption incidents safely and anonymously. Your voice matters in building a transparent society where accountability and justice prevail.</p>
+                <div class="hero-buttons">
+                    <a href="submit-report.html" class="btn btn-primary">
+                        <i class="fas fa-flag"></i>
+                        Submit Report
+                    </a>
+                    <a href="track-report.html" class="btn btn-secondary">
+                        <i class="fas fa-search"></i>
+                        Track Report
+                    </a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="./assets/sazid.jpg" 
+                     alt="Justice scales representing transparency and accountability" 
+                     loading="eager">
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2>Why Choose ঘুষপোকা?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-secret"></i>
+                    </div>
+                    <h3>100% Anonymous!</h3>
+                    <p>Your identity is completely protected. No personal information is collected or stored, ensuring your safety and privacy.</p>
+                </div>
+                <!-- <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>transparency</h3>
+                    <p>No external server, no data transmission, complete privacy.</p>
+                </div> -->
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>Real-time Tracking</h3>
+                    <p>Track your reports with unique ID system and view all your submissions in one place.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-file-download"></i>
+                    </div>
+                    <h3>Data Export</h3>
+                    <p>Export your reports as JSON files for backup or sharing with authorities when needed.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="stats-section">
+        <div class="container">
+            <h2>Platform Statistics</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalReports">0</div>
+                    <div class="stat-label">Total Reports</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="resolvedCases">0</div>
+                    <div class="stat-label">Tracked Reports</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="activeInvestigations">0</div>
+                    <div class="stat-label">Active Reports</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="successRate">0</div>
+                    <div class="stat-label">Data Exports</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Ready to Make a Difference?</h2>
+            <p id="action-container-h">Join the fight against corruption. Your anonymous report could be the key to positive change.</p>
+            <div class="cta-buttons">
+                <a href="submit-report.html" class="btn btn-primary">
+                    <i class="fas fa-flag"></i>
+                    Submit Your Report Now
+                </a>
+                <p class="security-note">
+                    <i class="fas fa-lock"></i>
+                    <p id="action-container-hh">Completely anonymous and secure</p>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ঘুষপোকা</h3>
+                    <p>Empowering citizens to fight corruption through anonymous reporting and transparency.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="submit-report.html">Submit Report</a></li>
+                        <li><a href="track-report.html">Track Report</a></li>
+                        <li><a href="public-reports.html">Public Reports</a></li>
+                        <li><a href="statistics.html">Statistics</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Data Storage</h4>
+                    <p>All data is stored locally on your device. Use export features to create backups when needed.</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 ঘুষপোকা. All rights reserved. Fighting corruption through transparency.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
